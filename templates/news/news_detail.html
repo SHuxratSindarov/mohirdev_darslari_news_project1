@@ -1,0 +1,36 @@
+{% extends 'news/base.html' %}
+{% load static %}
+
+{% block title %} {{ news.title }} {% endblock title %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- Sarlavha -->
+    <h1>{{ news.title }}</h1>
+
+    <!-- Sana va kategoriya -->
+    <p style="color:gray;">
+        {{ news.publish_time|date:"d.m.Y H:i" }}
+        {% if news.category %}
+            | {{ news.category.name }}
+        {% endif %}
+    </p>
+
+    <!-- Rasm -->
+    {% if news.image %}
+        <img src="{{ news.image.url }}" alt="{{ news.title }}" style="width:50%; margin-bottom:20px;">
+    {% endif %}
+
+    <!-- Qisqa tavsif -->
+    {% if news.summary %}
+        <h5>{{ news.summary }}</h5>
+    {% endif %}
+
+    <!-- Asosiy matn -->
+    <div style="font-size:18px; line-height:1.7;">
+        {{ news.body|safe }}
+    </div>
+
+</div>
+{% endblock content %}
