@@ -1,0 +1,11 @@
+{% extends 'news/base.html' %}
+{% load static %}
+{% block title %} Muvafaqqiyatli ro'yhatdan o'tdingiz {% endblock title %}
+
+{% block content %}
+    <h2>{{ new_user.first_name }} tabriklaymiz ro'yhatdan muvafaqqiyatli o'tdingiz</h2>
+    <p>Muvafaqqiyatli ro'yhatdan o'tdingiz </p>
+    <p>Saytga kirishingiz mumkin <a href="{% url 'login' %}" style="color: #0ab20a">Login</a></p>
+
+
+{% endblock content %}

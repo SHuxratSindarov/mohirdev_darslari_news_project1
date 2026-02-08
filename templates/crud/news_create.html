@@ -1,0 +1,43 @@
+{% extends 'news/base.html' %}
+{% load static %}
+
+{% block title %} Yangilik qo'shish {% endblock title %}
+
+{% block content %}
+       <!-- <h2 class="text-center">Yangilik qo'shish</h2>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-danger ml-2">Yangilik qo'shish</button>
+    </form>-->
+<div class="container mt-4">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <!-- TITLE -->
+        <label>Sarlavha:</label>
+        <input type="text" name="title" id="title" class="form-control mb-3">
+        <!-- SLUG -->
+        <label>Slug:</label>
+        <input type="text" name="slug" id="slug" class="form-control mb-3">
+        <!-- MATN -->
+        <label>Matn:</label>
+        <textarea name="body" class="form-control mb-3"></textarea>
+        <!-- RASM -->
+        <label>Rasm:</label>
+        <input type="file" name="image" class="form-control mb-3">
+        <button type="submit" class="btn btn-success">Saqlash</button>
+    </form>
+</div>
+
+<!-- 🔥 AUTO SLUG SCRIPT -->
+<script>
+document.getElementById("title").addEventListener("keyup", function () {
+    let title = this.value;
+    let slug = title
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-');
+    document.getElementById("slug").value = slug;
+});
+</script>
+{% endblock content %}

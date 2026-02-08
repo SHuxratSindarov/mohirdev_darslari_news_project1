@@ -33,4 +33,12 @@
     </div>
 
 </div>
+
+    <div class="card-footer text-center">
+    <h4>
+        |<a href="{% url 'news_update' news.slug %}">Tahrirlash</a>|
+        <a href="{% url 'news_delete' news.slug %}">O'chirish</a>|
+</h4>
+
+    </div>
 {% endblock content %}
